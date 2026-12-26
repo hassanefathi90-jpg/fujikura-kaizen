@@ -1,92 +1,238 @@
 <!doctype html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kaizen Idea — Fujikura Automotive</title>
+<title>فكرة كايزن — فوجيكورا</title>
 <style>
-  :root{--navy:#17436b;--navy-dark:#173e63;--green:#16834a;--text:#17212b;--muted:#5b6875;--bg:#f3f5f7;--border:#dce2e8}
+  :root{--navy:#17436b;--navy-dark:#173e63;--green:#16834a;--bg:#f3f5f7;--border:#dce2e8;--text:#17212b;--muted:#5b6875}
   *{box-sizing:border-box}
-  body{margin:0;padding:18px;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
-  main{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px}
-  header{border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:18px}
-  .brand{font-size:12px;font-weight:bold;letter-spacing:.08em;color:#526477}
-  h1{font-size:24px;margin:8px 0 4px;color:var(--navy-dark)}
-  header p{margin:0;color:var(--muted);font-size:14px}
-  label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
-  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #bdc8d2;border-radius:9px;background:#fff}
-  textarea{resize:vertical;min-height:84px}
-  #sendBtn{width:100%;margin-top:20px;padding:16px;border:0;border-radius:10px;background:var(--green);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
-  #status{margin-top:10px;font-size:13px;color:#345;min-height:18px}
+  body{margin:0;padding:16px;font-family:Tahoma,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+  main{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+  .top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.04em;color:#526477}
+  .lang-switch{display:inline-flex;border:1px solid #bdc8d2;border-radius:8px;overflow:hidden;background:#f7f9fb}
+  .lang-btn{border:0;background:transparent;padding:6px 12px;font-size:13px;font-weight:700;color:var(--navy-dark);cursor:pointer}
+  .lang-btn.active{background:var(--navy-dark);color:#fff}
+  h1{margin:10px 0 4px;font-size:24px;color:var(--navy-dark)}
+  p.sub{margin:0 0 16px;font-size:13px;color:var(--muted)}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+  input,select,textarea{width:100%;padding:11px 12px;font:inherit;font-size:15px;border:1px solid #bdc8d2;border-radius:9px;background:#fff}
+  textarea{min-height:76px;resize:vertical}
+  .submit-btn{width:100%;margin-top:18px;padding:15px;border:0;border-radius:10px;background:var(--green);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+  .submit-btn:hover{filter:brightness(.96)}
+  #msg{margin-top:10px;font-size:13px;color:var(--navy-dark);min-height:18px}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="brand">FUJIKURA AUTOMOTIVE · MOROCCO-TANGIER</div>
-    <h1>💡 KAIZEN IDEA</h1>
-    <p>Remplissez le formulaire puis appuyez sur Envoyer pour ouvrir WhatsApp.</p>
-  </header>
+  <div class="top-bar">
+    <div class="tag">FUJIKURA AUTOMOTIVE · TANGIER</div>
+    <div class="lang-switch" role="group" aria-label="Langue / اللغة">
+      <button type="button" class="lang-btn active" id="btnAr" onclick="setLang('ar')">العربية</button>
+      <button type="button" class="lang-btn" id="btnFr" onclick="setLang('fr')">Français</button>
+    </div>
+  </div>
 
-  <form id="ideaForm">
-    <label for="employeeId">Employee ID / Matricule *</label>
-    <input id="employeeId" name="employeeId" required autocomplete="off" placeholder="Ex. 12345">
+  <h1 id="title">💡 فكرة كايزن (KAIZEN)</h1>
+  <p class="sub" id="subtitle">املأ الخانات ثم اضغط على إرسال لفتح واتساب.</p>
 
-    <label for="employeeName">Name &amp; surname / Nom et prénom *</label>
-    <input id="employeeName" name="employeeName" required autocomplete="name" placeholder="Nom et prénom">
+  <form id="kaizenForm">
+    <label for="matricule" id="lblMatricule">الرقم الوظيفي (Matricule) *</label>
+    <input id="matricule" required placeholder="مثال: 12345">
 
-    <label for="process">Process / Zone *</label>
-    <select id="process" name="process" required>
-      <option value="">Choisir une zone</option>
-      <option>Cutting</option><option>Preparation</option><option>APM</option><option>APT</option>
-      <option>SE27</option><option>Skoda Inter</option><option>Skoda Engine</option><option>Other</option>
+    <label for="nom" id="lblNom">الاسم الكامل *</label>
+    <input id="nom" required placeholder="مثال: الاسم والنسب">
+
+    <label for="zone" id="lblZone">المنطقة / القسم *</label>
+    <select id="zone" required>
+      <option value="" id="optZoneDefault">اختر المنطقة</option>
+      <option value="Cutting">Cutting</option>
+      <option value="Preparation">Preparation</option>
+      <option value="APM">APM</option>
+      <option value="APT">APT</option>
+      <option value="SE27">SE27</option>
+      <option value="Skoda Inter">Skoda Inter</option>
+      <option value="Skoda Engine">Skoda Engine</option>
+      <option value="Other" id="optZoneOther">أخرى</option>
     </select>
 
-    <label for="team">Team / Shift / Équipe</label>
-    <input id="team" name="team" placeholder="Équipe / Shift">
+    <label for="shift" id="lblShift">الفريق / الوردية</label>
+    <input id="shift" placeholder="صباح / مساء / ليل">
 
-    <label for="category">Idea category / Catégorie *</label>
-    <select id="category" name="category" required>
-      <option value="">Choisir une catégorie</option>
-      <option>Safety / Sécurité</option><option>Quality / Qualité</option>
-      <option>Productivity / Productivité</option><option>5S</option>
-      <option>Ergonomics / Ergonomie</option><option>Cost reduction / Réduction des coûts</option><option>Other / Autre</option>
+    <label for="categorie" id="lblCategorie">التصنيف *</label>
+    <select id="categorie" required>
+      <option value="" id="optCatDefault">اختر التصنيف</option>
+      <option value="Sécurité" id="optCatSec">السلامة</option>
+      <option value="Qualité" id="optCatQual">الجودة</option>
+      <option value="Productivité" id="optCatProd">الإنتاجية</option>
+      <option value="5S">5S</option>
+      <option value="Ergonomie" id="optCatErgo">بيئة العمل</option>
+      <option value="Coûts" id="optCatCout">التكاليف</option>
+      <option value="Autre" id="optCatAutre">أخرى</option>
     </select>
 
-    <label for="problem">Problem observed / Problème constaté *</label>
-    <textarea id="problem" name="problem" required placeholder="Décrivez le problème..."></textarea>
+    <label for="probleme" id="lblProbleme">المشكل الملاحظ *</label>
+    <textarea id="probleme" required placeholder="صف المشكل..."></textarea>
 
-    <label for="improvement">Proposed improvement / Amélioration proposée *</label>
-    <textarea id="improvement" name="improvement" required placeholder="Décrivez votre idée..."></textarea>
+    <label for="idee" id="lblIdee">التحسين المقترح *</label>
+    <textarea id="idee" required placeholder="صف فكرتك..."></textarea>
 
-    <label for="benefit">Expected benefit / Gain attendu</label>
-    <textarea id="benefit" name="benefit" placeholder="Gain attendu (optionnel)"></textarea>
+    <label for="gain" id="lblGain">الفائدة المنتظرة</label>
+    <textarea id="gain" placeholder="اختياري"></textarea>
 
-    <button id="sendBtn" type="submit">ENVOYER VERS WHATSAPP (+212786790168)</button>
-    <p id="status" aria-live="polite"></p>
+    <button type="submit" class="submit-btn" id="btnSubmit">إرسال عبر واتساب</button>
+    <div id="msg" aria-live="polite"></div>
   </form>
 </main>
 
 <script>
 const PHONE = '212786790168';
-document.getElementById('ideaForm').addEventListener('submit', function(e) {
+let currentLang = 'ar';
+
+const i18n = {
+  ar: {
+    dir: 'rtl',
+    lang: 'ar',
+    title: '💡 فكرة كايزن (KAIZEN)',
+    subtitle: 'املأ الخانات ثم اضغط على إرسال لفتح واتساب.',
+    matricule: 'الرقم الوظيفي (Matricule) *',
+    matriculePh: 'مثال: 12345',
+    nom: 'الاسم الكامل *',
+    nomPh: 'مثال: الاسم والنسب',
+    zone: 'المنطقة / القسم *',
+    zoneDefault: 'اختر المنطقة',
+    zoneOther: 'أخرى',
+    shift: 'الفريق / الوردية',
+    shiftPh: 'صباح / مساء / ليل',
+    categorie: 'التصنيف *',
+    catDefault: 'اختر التصنيف',
+    catSec: 'السلامة',
+    catQual: 'الجودة',
+    catProd: 'الإنتاجية',
+    catErgo: 'بيئة العمل',
+    catCout: 'التكاليف',
+    catAutre: 'أخرى',
+    probleme: 'المشكل الملاحظ *',
+    problemePh: 'صف المشكل...',
+    idee: 'التحسين المقترح *',
+    ideePh: 'صف فكرتك...',
+    gain: 'الفائدة المنتظرة',
+    gainPh: 'اختياري',
+    submit: 'إرسال عبر واتساب',
+    opening: 'جاري فتح واتساب…',
+    labels: {
+      header: '💡 فكرة كايزن (KAIZEN)',
+      matricule: 'الرقم الوظيفي',
+      nom: 'الاسم',
+      zone: 'المنطقة',
+      shift: 'الوردية',
+      categorie: 'التصنيف',
+      probleme: 'المشكل',
+      idee: 'الفكرة',
+      gain: 'الفائدة'
+    }
+  },
+  fr: {
+    dir: 'ltr',
+    lang: 'fr',
+    title: '💡 KAIZEN IDEA',
+    subtitle: 'Remplissez puis appuyez sur Envoyer pour ouvrir WhatsApp.',
+    matricule: 'Matricule *',
+    matriculePh: 'Ex. 12345',
+    nom: 'Nom et prénom *',
+    nomPh: 'Ex. Nom Prénom',
+    zone: 'Zone / Process *',
+    zoneDefault: 'Choisir une zone',
+    zoneOther: 'Autre',
+    shift: 'Équipe / Shift',
+    shiftPh: 'Matin / Après-midi / Nuit',
+    categorie: 'Catégorie *',
+    catDefault: 'Choisir une catégorie',
+    catSec: 'Sécurité',
+    catQual: 'Qualité',
+    catProd: 'Productivité',
+    catErgo: 'Ergonomie',
+    catCout: 'Coûts',
+    catAutre: 'Autre',
+    probleme: 'Problème constaté *',
+    problemePh: 'Décrivez le problème...',
+    idee: 'Amélioration proposée *',
+    ideePh: 'Décrivez votre idée...',
+    gain: 'Gain attendu',
+    gainPh: 'Optionnel',
+    submit: 'ENVOYER SUR WHATSAPP',
+    opening: 'Ouverture de WhatsApp…',
+    labels: {
+      header: '💡 KAIZEN IDEA',
+      matricule: 'Matricule',
+      nom: 'Nom',
+      zone: 'Zone',
+      shift: 'Shift',
+      categorie: 'Catégorie',
+      probleme: 'Problème',
+      idee: 'Idée',
+      gain: 'Gain'
+    }
+  }
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = i18n[lang];
+  document.documentElement.lang = t.lang;
+  document.documentElement.dir = t.dir;
+  document.title = t.title.replace('💡 ', '');
+
+  document.getElementById('btnAr').classList.toggle('active', lang === 'ar');
+  document.getElementById('btnFr').classList.toggle('active', lang === 'fr');
+
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('subtitle').textContent = t.subtitle;
+  document.getElementById('lblMatricule').textContent = t.matricule;
+  document.getElementById('matricule').placeholder = t.matriculePh;
+  document.getElementById('lblNom').textContent = t.nom;
+  document.getElementById('nom').placeholder = t.nomPh;
+  document.getElementById('lblZone').textContent = t.zone;
+  document.getElementById('optZoneDefault').textContent = t.zoneDefault;
+  document.getElementById('optZoneOther').textContent = t.zoneOther;
+  document.getElementById('lblShift').textContent = t.shift;
+  document.getElementById('shift').placeholder = t.shiftPh;
+  document.getElementById('lblCategorie').textContent = t.categorie;
+  document.getElementById('optCatDefault').textContent = t.catDefault;
+  document.getElementById('optCatSec').textContent = t.catSec;
+  document.getElementById('optCatQual').textContent = t.catQual;
+  document.getElementById('optCatProd').textContent = t.catProd;
+  document.getElementById('optCatErgo').textContent = t.catErgo;
+  document.getElementById('optCatCout').textContent = t.catCout;
+  document.getElementById('optCatAutre').textContent = t.catAutre;
+  document.getElementById('lblProbleme').textContent = t.probleme;
+  document.getElementById('probleme').placeholder = t.problemePh;
+  document.getElementById('lblIdee').textContent = t.idee;
+  document.getElementById('idee').placeholder = t.ideePh;
+  document.getElementById('lblGain').textContent = t.gain;
+  document.getElementById('gain').placeholder = t.gainPh;
+  document.getElementById('btnSubmit').textContent = t.submit;
+}
+
+document.getElementById('kaizenForm').addEventListener('submit', function(e) {
   e.preventDefault();
   if (!this.reportValidity()) return;
-  const d = new FormData(this);
-  const msg = [
-    '💡 NOUVELLE IDÉE KAIZEN',
-    'Matricule : ' + d.get('employeeId').trim(),
-    'Nom et prénom : ' + d.get('employeeName').trim(),
-    'Process / Zone : ' + d.get('process'),
-    'Équipe / Shift : ' + (d.get('team').trim() || 'Non renseigné'),
-    'Catégorie : ' + d.get('category'),
-    'Problème : ' + d.get('problem').trim(),
-    'Amélioration : ' + d.get('improvement').trim(),
-    'Gain attendu : ' + (d.get('benefit').trim() || 'Non renseigné')
+  const t = i18n[currentLang];
+  const v = id => document.getElementById(id).value.trim();
+  const text = [
+    t.labels.header,
+    t.labels.matricule + ' : ' + v('matricule'),
+    t.labels.nom + ' : ' + v('nom'),
+    t.labels.zone + ' : ' + v('zone'),
+    t.labels.shift + ' : ' + (v('shift') || '-'),
+    t.labels.categorie + ' : ' + v('categorie'),
+    t.labels.probleme + ' : ' + v('probleme'),
+    t.labels.idee + ' : ' + v('idee'),
+    t.labels.gain + ' : ' + (v('gain') || '-')
   ].join('\n');
-
-  document.getElementById('status').textContent = 'Ouverture de WhatsApp…';
-  window.location.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+  document.getElementById('msg').textContent = t.opening;
+  window.location.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
 });
 </script>
 </body>
